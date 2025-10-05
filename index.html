@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibrio Macroeconómico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Equilibrio Macroeconómico en Economía Abierta</h1>
+        <p class="subtitle">Modelo DA-OA: Demanda Agregada y Oferta Agregada de Corto Plazo</p>
+        
+        <div class="main-content">
+            <div>
+                <canvas id="canvas" width="700" height="500"></canvas>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-line" style="background: #667eea;"></div>
+                        <span>DA₀ (Inicial)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-line" style="background: #ff6b9d;"></div>
+                        <span>DA₁ (Nueva)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-line" style="background: #f39c12;"></div>
+                        <span>OA (Oferta Agregada CP)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #11998e;"></div>
+                        <span>E₀ (Equilibrio Inicial)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #ee0979;"></div>
+                        <span>E₁ (Equilibrio Nuevo)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="side-panel">
+                <div class="equilibrium-box equilibrium-original">
+                    <h3>📍 Equilibrio Inicial (E₀)</h3>
+                    <div class="eq-item">
+                        <span class="eq-label">PIB Real (Y₀):</span>
+                        <span class="eq-value" id="y0">8,000</span>
+                    </div>
+                    <div class="eq-item">
+                        <span class="eq-label">Nivel de Precios (P₀):</span>
+                        <span class="eq-value" id="p0">100</span>
+                    </div>
+                </div>
+                
+                <div class="equilibrium-box equilibrium-new">
+                    <h3>📍 Equilibrio Nuevo (E₁)</h3>
+                    <div class="eq-item">
+                        <span class="eq-label">PIB Real (Y₁):</span>
+                        <span class="eq-value" id="y1">8,000</span>
+                    </div>
+                    <div class="eq-item">
+                        <span class="eq-label">Nivel de Precios (P₁):</span>
+                        <span class="eq-value" id="p1">100</span>
+                    </div>
+                </div>
+                
+                <div class="delta-box">
+                    <h4>📊 Cambios en el Equilibrio</h4>
+                    <div class="delta-item">
+                        <span>ΔY (PIB):</span>
+                        <span id="deltaY" class="delta-positive">+0</span>
+                    </div>
+                    <div class="delta-item">
+                        <span>ΔP (Precios):</span>
+                        <span id="deltaP" class="delta-positive">+0</span>
+                    </div>
+                    <div class="delta-item">
+                        <span>% ΔY:</span>
+                        <span id="deltaYPercent" class="delta-positive">0%</span>
+                    </div>
+                    <div class="delta-item">
+                        <span>% ΔP:</span>
+                        <span id="deltaPPercent" class="delta-positive">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <h3>🎛️ Variables de la Economía Abierta con Gobierno</h3>
+            <div class="control-grid">
+                <div class="control-group">
+                    <label>💰 Consumo Privado (C)</label>
+                    <input type="range" id="consumo" min="-40" max="40" value="0" step="5">
+                    <div class="value-display" id="consumo-val">0%</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>🏭 Inversión Privada (I)</label>
+                    <input type="range" id="inversion" min="-40" max="40" value="0" step="5">
+                    <div class="value-display" id="inversion-val">0%</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>🏛️ Gasto Público (G)</label>
+                    <input type="range" id="gasto" min="-40" max="40" value="0" step="5">
+                    <div class="value-display" id="gasto-val">0%</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>📤 Exportaciones (X)</label>
+                    <input type="range" id="exportaciones" min="-40" max="40" value="0" step="5">
+                    <div class="value-display" id="exportaciones-val">0%</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>📥 Importaciones (M)</label>
+                    <input type="range" id="importaciones" min="-40" max="40" value="0" step="5">
+                    <div class="value-display" id="importaciones-val">0%</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>💵 Impuestos (T)</label>
+                    <input type="range" id="impuestos" min="-30" max="30" value="0" step="5">
+                    <div class="value-display" id="impuestos-val">0%</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h4>📖 Interpretación Económica</h4>
+            <p><strong>Ecuación de equilibrio:</strong> Y = C + I + G + (X - M)</p>
+            <p><strong>Economía abierta:</strong> Incluye comercio internacional (X - M). Las exportaciones aumentan DA, las importaciones la disminuyen.</p>
+            <p><strong>Intervención gubernamental:</strong> El gobierno afecta mediante G (gasto público) y T (impuestos que reducen el consumo disponible).</p>
+            <p><strong>Nuevo equilibrio:</strong> Se alcanza donde la nueva DA interseca con la OA. Un aumento en DA genera mayor PIB y precios más altos.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
